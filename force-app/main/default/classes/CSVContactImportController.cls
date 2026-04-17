@@ -181,6 +181,7 @@ public with sharing class CSVContactImportController {
         }
 
         if (!newAccounts.isEmpty()) {
+            console.log('this is issue');
             insert as user newAccounts;
             for (Account a : newAccounts) {
                 idByName.put(a.Name, a.Id);
