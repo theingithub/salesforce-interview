@@ -138,8 +138,10 @@ public with sharing class CSVContactImportController {
                 rowCampaignNames.add(campaign);
             }
 
-            if (!toUpsert.isEmpty()) {
-                upsert as user toUpsert;
+            if (!toUpsert.isEmpty()) {                
+                //upsert as user toUpsert;
+                DmlService service = new ImplDmlService();
+                service.upsertRecords(toUpsert);
             }
 
             // ── 6. Create CampaignMembers per row ────────────────────────────
@@ -181,7 +183,9 @@ public with sharing class CSVContactImportController {
         }
 
         if (!newAccounts.isEmpty()) {
-            insert as user newAccounts;
+            //insert as user newAccounts;
+            DmlService service = new ImplDmlService();
+            service.insertRecords(newAccounts);
             for (Account a : newAccounts) {
                 idByName.put(a.Name, a.Id);
             }
@@ -225,7 +229,9 @@ public with sharing class CSVContactImportController {
         }
 
         if (!toInsert.isEmpty()) {
-            insert as user toInsert;
+            //insert as user toInsert;
+            DmlService service = new ImplDmlService();
+            service.insertRecords(toInsert);
             for (Campaign c : toInsert) {
                 idByName.put(c.Name, c.Id);
             }
@@ -274,7 +280,11 @@ public with sharing class CSVContactImportController {
             }
         }
 
-        if (!toInsert.isEmpty()) insert as user toInsert;
+        if (!toInsert.isEmpty()) {
+            //insert as user toInsert;
+            DmlService service = new ImplDmlService();
+            service.insertRecords(toInsert);
+        }    
         return toInsert.size();
     }
 
